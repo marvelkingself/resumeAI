@@ -4,9 +4,11 @@ import { LayoutDashboard, FileText, Terminal, Settings, Plus, BookOpen, HelpCirc
 interface SidebarProps {
   currentView: View;
   setView: (view: View) => void;
+  isOpen?: boolean;
+  onClose?: () => void;
 }
 
-export default function Sidebar({ currentView, setView }: SidebarProps) {
+export default function Sidebar({ currentView, setView, isOpen, onClose }: SidebarProps) {
   const menuItems = [
     { id: 'landing', label: 'Home', icon: LayoutDashboard },
     { id: 'editor', label: 'My Resumes', icon: FileText },
@@ -14,36 +16,32 @@ export default function Sidebar({ currentView, setView }: SidebarProps) {
     { id: 'settings', label: 'Settings', icon: Settings },
   ];
 
-  return (
-    <nav className="hidden md:flex flex-col h-full w-[280px] bg-surface-container-low border-r border-outline-variant py-8 px-4 gap-2 shrink-0">
-      {/* Brand */}
-      <div className="flex items-center gap-4 mb-10 px-2">
-        <div className="w-10 h-10 rounded bg-primary-container flex items-center justify-center shrink-0">
-          <Terminal className="w-6 h-6 text-on-primary-container" />
-        </div>
-        <div className="flex flex-col">
-          <span className="font-headline-md text-sm font-bold text-primary">CrispCV</span>
-          <span className="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest">v2.4.0-stable</span>
-        </div>
-      </div>
+  const sidebarClasses = `
+    fixed inset-y-0 left-0 z-40 w-[280px] bg-surface-container border-r border-white/10 py-12 px-6 gap-2 shrink-0 
+    transition-transform duration-300 transform md:relative md:translate-x-0
+    ${isOpen ? 'translate-x-0' : '-translate-x-full'}
+  `;
 
-      {/* User Profile Info (Simulating System Architect) */}
-      <div className="flex items-center gap-4 p-4 mb-8 border border-outline-variant rounded-lg bg-surface-container-lowest">
-        <div className="w-12 h-12 rounded-full bg-surface-variant overflow-hidden shrink-0 border border-outline relative">
-          <img 
-            alt="Engineer Profile" 
-            className="w-full h-full object-cover" 
-            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" 
-          />
+  return (
+    <>
+      {/* Mobile Backdrop */}
+      {isOpen && (
+        <div 
+          className="fixed inset-0 bg-black/60 z-30 md:hidden backdrop-blur-sm"
+          onClick={onClose}
+        ></div>
+      )}
+      
+      <nav className={sidebarClasses}>
+        {/* Brand */}
+        <div className="flex items-center justify-between mb-20 px-2">
+          <div className="text-xs tracking-[0.3em] uppercase font-semibold text-white/40">
+            Crisp<span className="text-primary italic font-serif lowercase tracking-normal text-lg">CV</span>
+          </div>
         </div>
-        <div className="flex flex-col overflow-hidden">
-          <span className="font-mono text-xs text-on-surface font-semibold truncate leading-none">System Architect</span>
-          <span className="font-mono text-[10px] text-primary cursor-pointer hover:underline mt-1">Edit Profile</span>
-        </div>
-      </div>
 
       {/* Navigation Links */}
-      <div className="flex flex-col gap-1 flex-1">
+      <div className="flex flex-col gap-4 flex-1">
         {menuItems.map((item) => {
           const Icon = item.icon;
           const isActive = currentView === item.id;
@@ -51,39 +49,42 @@ export default function Sidebar({ currentView, setView }: SidebarProps) {
             <button
               key={item.id}
               onClick={() => setView(item.id as View)}
-              className={`flex items-center gap-4 px-4 py-2 rounded-lg transition-all duration-150 ${
+              className={`flex items-center gap-4 transition-all duration-200 group ${
                 isActive 
-                ? 'bg-primary-container text-on-primary-container font-bold' 
-                : 'text-on-surface-variant hover:bg-surface-container-high'
+                ? 'text-white' 
+                : 'text-white/40 hover:text-white'
               }`}
             >
-              <Icon className={`w-5 h-5 ${isActive ? 'fill-on-primary-container' : ''}`} />
-              <span className="font-mono text-sm tracking-tight">{item.label}</span>
+              <Icon className={`w-4 h-4 ${isActive ? 'text-primary' : 'text-white/20 group-hover:text-white/40'}`} />
+              <span className="text-[10px] tracking-[0.2em] uppercase font-medium">{item.label}</span>
             </button>
           );
         })}
       </div>
 
       {/* CTA */}
-      <button 
-        onClick={() => setView('ingestion')}
-        className="w-full py-2 px-4 bg-primary text-on-primary rounded font-mono text-xs font-bold hover:opacity-90 transition-opacity mb-8 flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(192,193,255,0.25)]"
-      >
-        <Plus className="w-4 h-4" />
-        New Analysis
-      </button>
+      <div className="w-full aspect-square rounded-full border border-white/20 flex items-center justify-center p-1.5 mb-12">
+        <div 
+          onClick={() => setView('ingestion')}
+          className="w-full h-full rounded-full border border-white/10 flex flex-col items-center justify-center text-[10px] uppercase tracking-[0.2em] text-white/60 hover:text-white cursor-pointer transition-colors"
+        >
+          <Plus className="w-4 h-4 mb-2" />
+          Analyze
+        </div>
+      </div>
 
       {/* Footer Links */}
-      <div className="flex flex-col gap-1 border-t border-outline-variant pt-4">
-        <a className="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+      <div className="flex flex-col gap-4 pt-8 border-t border-white/10">
+        <a className="flex items-center gap-4 text-white/20 hover:text-white/40 transition-colors" href="#">
           <BookOpen className="w-4 h-4" />
-          <span className="font-mono text-[11px]">Documentation</span>
+          <span className="text-[9px] tracking-[0.2em] uppercase">Docs</span>
         </a>
-        <a className="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+        <a className="flex items-center gap-4 text-white/20 hover:text-white/40 transition-colors" href="#">
           <HelpCircle className="w-4 h-4" />
-          <span className="font-mono text-[11px]">Support</span>
+          <span className="text-[9px] tracking-[0.2em] uppercase">Support</span>
         </a>
       </div>
     </nav>
-  );
+  </>
+);
 }

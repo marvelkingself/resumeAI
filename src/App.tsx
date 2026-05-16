@@ -11,6 +11,12 @@ import Navbar from './components/Navbar';
 export default function App() {
   const [view, setView] = useState<View>('landing');
   const [resumeData, setResumeData] = useState<ResumeData>(INITIAL_RESUME_DATA);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const handleViewChange = (newView: View) => {
+    setView(newView);
+    setIsMobileMenuOpen(false);
+  };
 
   const renderContent = () => {
     switch (view) {
@@ -32,13 +38,23 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-background text-on-surface">
       {showNavAndSidebar && (
-        <Navbar currentView={view} setView={setView} />
+        <Navbar 
+          currentView={view} 
+          setView={handleViewChange} 
+          isMobileMenuOpen={isMobileMenuOpen}
+          toggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        />
       )}
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden relative">
         {showNavAndSidebar && (
-          <Sidebar currentView={view} setView={setView} />
+          <Sidebar 
+            currentView={view} 
+            setView={handleViewChange} 
+            isOpen={isMobileMenuOpen}
+            onClose={() => setIsMobileMenuOpen(false)}
+          />
         )}
-        <main className={`flex-1 overflow-hidden ${!showNavAndSidebar ? 'w-full' : ''}`}>
+        <main className={`flex-1 overflow-hidden h-full ${!showNavAndSidebar ? 'w-full' : ''}`}>
           {renderContent()}
         </main>
       </div>

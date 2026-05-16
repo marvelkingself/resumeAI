@@ -2,50 +2,74 @@ import { ResumeData } from './types';
 
 export const INITIAL_RESUME_DATA: ResumeData = {
   personalDetails: {
-    fullName: "ALEXANDER CHEN",
-    email: "alex.chen@example.com",
-    phone: "+1 (555) 123-4567",
-    linkedin: "linkedin.com/in/alexc",
-    github: "github.com/alexc-dev",
+    fullName: "Jake Ryan",
+    email: "jake@su.edu",
+    phone: "123-456-7890",
+    linkedin: "linkedin.com/in/jake",
+    github: "github.com/jake",
   },
   experience: [
     {
       id: "1",
-      role: "Senior Backend Engineer",
-      company: "Stripe",
-      startDate: "Aug 2021",
+      role: "Undergraduate Research Assistant",
+      company: "Texas A&M University | College Station, TX",
+      startDate: "June 2020",
       endDate: "Present",
       isAtoOptimized: true,
       bullets: [
-        "Architected and scaled a distributed ledger system handling 5M+ daily transactions using Go and Apache Kafka.",
-        "Reduced API latency by 40% through aggressive query optimization and Redis caching strategies.",
-        "Led a squad of 4 engineers to migrate monolith payment processing to granular gRPC microservices."
+        "Developed a REST API using FastAPI and PostgreSQL to store data from learning management systems",
+        "Developed a full-stack web application using Flask, React, PostgreSQL and Docker to analyze GitHub data",
+        "Explored ways to visualize GitHub collaboration in a classroom setting"
       ]
     },
     {
       id: "2",
-      role: "Software Engineer II",
-      company: "Twilio",
-      startDate: "Jun 2018",
-      endDate: "Jul 2021",
+      role: "Information Technology Support Specialist",
+      company: "Southwestern University | Georgetown, TX",
+      startDate: "Sep. 2018",
+      endDate: "Present",
+      isAtoOptimized: false,
+      bullets: [
+        "Communicate with managers to set up campus computers used on campus",
+        "Assess and troubleshoot computer problems brought by students, faculty and staff",
+        "Maintain upkeep of computers, classroom equipment, and 200 printers across campus"
+      ]
+    },
+    {
+      id: "3",
+      role: "Artificial Intelligence Research Assistant",
+      company: "Southwestern University | Georgetown, TX",
+      startDate: "May 2019",
+      endDate: "July 2019",
       isAtoOptimized: true,
       bullets: [
-        "Developed core routing logic for SMS delivery APIs in Python, maintaining 99.99% uptime.",
-        "Implemented automated CI/CD pipelines using Jenkins and Docker, cutting deployment times in half."
+        "Explored methods to generate video game dungeons based off of The Legend of Zelda",
+        "Developed a game in Java to test the generated dungeons",
+        "Contributed 50K+ lines of code to an established codebase via Git",
+        "Conducted a human subject study to determine which video game dungeon generation technique is enjoyable",
+        "Wrote an 8-page paper and gave multiple presentations on-campus",
+        "Presented virtually to the World Conference on Computational Intelligence"
       ]
     }
   ],
   education: [
     {
       id: "e1",
-      school: "University of California, Berkeley",
-      degree: "B.S. in Computer Science",
-      date: "May 2018",
-      gpa: "3.8/4.0"
+      school: "Southwestern University | Georgetown, TX",
+      degree: "Bachelor of Arts in Computer Science, Minor in Business",
+      date: "Aug. 2018 -- May 2021",
+      gpa: ""
+    },
+    {
+      id: "e2",
+      school: "Blinn College | Bryan, TX",
+      degree: "Associate's in Liberal Arts",
+      date: "Aug. 2014 -- May 2018",
+      gpa: ""
     }
   ],
   skills: {
-    languages: ["Go", "Python", "Rust", "Java", "SQL", "TypeScript"],
-    frameworks: ["Kafka", "Kubernetes", "Docker", "PostgreSQL", "Redis", "AWS", "gRPC"]
+    languages: ["Java", "Python", "C/C++", "SQL (Postgres)", "JavaScript", "HTML/CSS", "R"],
+    frameworks: ["React", "Node.js", "Flask", "JUnit", "WordPress", "Material-UI", "FastAPI", "Git", "Docker", "TravisCI", "Google Cloud Platform", "pandas", "NumPy", "Matplotlib"]
   }
 };

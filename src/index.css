@@ -1,64 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
 @import "@fontsource/inter/400.css";
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/600.css";
 @import "@fontsource/inter/700.css";
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
-
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+@import "@fontsource/playfair-display/400-italic.css";
+@import "@fontsource/playfair-display/700.css";
 
 @import "tailwindcss";
 
 @theme {
-  --color-primary-fixed: #e1e0ff;
-  --color-surface-container-highest: #273647;
-  --color-on-error-container: #ffdad6;
-  --color-surface-dim: #051424;
-  --color-on-primary-container: #0d0096;
-  --color-inverse-on-surface: #233143;
-  --color-surface-container: #122131;
-  --color-surface-container-lowest: #010f1f;
-  --color-primary: #c0c1ff;
-  --color-on-primary: #1000a9;
-  --color-on-tertiary-container: #003111;
-  --color-on-secondary-fixed-variant: #3f465c;
-  --color-on-surface-variant: #c7c4d7;
-  --color-tertiary: #4ae176;
-  --color-secondary: #bec6e0;
-  --color-on-error: #690005;
-  --color-secondary-fixed: #dae2fd;
-  --color-tertiary-fixed: #6bff8f;
-  --color-surface-tint: #c0c1ff;
-  --color-on-secondary: #283044;
-  --color-on-background: #d4e4fa;
-  --color-on-tertiary-fixed: #002109;
-  --color-surface-container-high: #1c2b3c;
-  --color-surface: #051424;
-  --color-surface-container-low: #0d1c2d;
-  --color-on-tertiary: #003915;
-  --color-tertiary-fixed-dim: #4ae176;
-  --color-surface-bright: #2c3a4c;
-  --color-on-tertiary-fixed-variant: #005321;
-  --color-on-primary-fixed: #07006c;
-  --color-on-secondary-fixed: #131b2e;
-  --color-secondary-container: #3f465c;
-  --color-on-secondary-container: #adb4ce;
-  --color-surface-variant: #273647;
-  --color-primary-container: #8083ff;
-  --color-inverse-surface: #d4e4fa;
-  --color-on-primary-fixed-variant: #2f2ebe;
-  --color-primary-fixed-dim: #c0c1ff;
-  --color-on-surface: #d4e4fa;
-  --color-secondary-fixed-dim: #bec6e0;
+  --color-primary: #c2a382;
+  --color-on-primary: #050505;
+  --color-primary-container: #2a2a2a;
+  --color-on-primary-container: #c2a382;
+  
+  --color-secondary: #4a4a4a;
+  --color-on-secondary: #ffffff;
+  
+  --color-tertiary: #c2a382;
+  --color-on-tertiary: #050505;
+  
+  --color-background: #050505;
+  --color-on-background: #e0d8d0;
+  
+  --color-surface: #080808;
+  --color-on-surface: #e0d8d0;
+  --color-on-surface-variant: rgba(255, 255, 255, 0.4);
+  
+  --color-surface-container-lowest: #020202;
+  --color-surface-container-low: #050505;
+  --color-surface-container: #080808;
+  --color-surface-container-high: #121212;
+  --color-surface-container-highest: #1a1a1a;
+  
+  --color-outline: rgba(255, 255, 255, 0.2);
+  --color-outline-variant: rgba(255, 255, 255, 0.1);
+  
   --color-error: #ffb4ab;
-  --color-error-container: #93000a;
-  --color-inverse-primary: #494bd6;
-  --color-outline: #908fa0;
-  --color-tertiary-container: #00a74b;
-  --color-outline-variant: #464554;
-  --color-background: #051424;
+  --color-on-error: #690005;
 
-  --font-sans: "Inter", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   
   --spacing-xs: 4px;
@@ -72,13 +56,14 @@
 
   --font-headline-sm: 1.25rem;
   --font-headline-md: 1.5rem;
-  --font-headline-lg: 2rem;
-  --font-headline-xl: 3rem;
+  --font-headline-lg: 2.5rem;
+  --font-headline-xl: 4.5rem;
 }
 
 @layer base {
   body {
     @apply bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary;
+    overflow-x: hidden;
   }
 }
 
@@ -86,8 +71,7 @@
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
 
-.blinking-cursor::after {
-  content: '_';
+.blinking-cursor {
   animation: blink 1s step-end infinite;
 }
 
@@ -97,25 +81,31 @@
 }
 
 /* Custom scrollbar for editor panes */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
 }
-::-webkit-scrollbar-track {
+.custom-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
-::-webkit-scrollbar-thumb {
-  @apply bg-outline-variant rounded-full;
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
 }
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-outline;
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
 }
 
 /* A4 Paper styling override for pure preview */
 .a4-paper {
-  width: 210mm;
-  min-height: 297mm;
+  aspect-ratio: 1 / 1.414;
+  width: 100%;
+  max-width: 210mm;
   background-color: white !important;
   color: black !important;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+@media (min-width: 768px) {
+  .a4-paper {
+    width: 210mm;
+    min-height: 297mm;
+  }
 }
